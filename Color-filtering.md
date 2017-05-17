@@ -7,7 +7,7 @@ De kleurwaardes voor de mask kan zowel gezet worden doormiddel van een muisklik 
 De keuren worden worden gefilterd op RGB waarde.
 
 Voor het uitfilteren van de kleuren wordt er gebruik gemaakt van een range van kleuren die een boven en ondergrens gezet.
-De kleuren die buiten dit gebied vallen worden door de``cv2.inRange()`` functie eruit gefilterd.
+De kleuren die buiten dit gebied vallen worden door de ```cv2.inRange()``` functie eruit gefilterd.
 
 het maken van de mask en het filteren van de kleuren gebeurd door onderstaande code:
 
@@ -41,12 +41,36 @@ Er zijn in totaal 6 sliders voor het bepalen van de range van de mask. Ieder kle
 
 Voor het uitlezen van de slider wordt er gebruik gemaakt van de ```slider.get()``` functie. Deze waardes worden opgeslagen in twee tulps en vervolgens in de settings van de mask geladen.
 
-
 #### 1.2 Mouse event
 
+De kleuren kunnen ook naar de juiste waarde gezet worden doormiddel van een muisklik. Bij het gebruik van deze functie wordt de keurwaarde van de pixel die aangeklikt is gebruikt voor de mask.
+Door een enkele klik kan de onderwaarde ingesteld worden, doormiddel van dubbel klikken is het mogelijk om de bovenwaarde van de filter in te stellen.
 
-## 2. data
+De functie maakt gebruik van een ``` Tkinter``` event waarbij het dubbel/enkel klikken gelinkt wordt aan een functie. Dit wordt gedaan doormiddel van de onderstaande code:
 
-#### 2.1 Formaat
+```python
+self.panel.bind("<Button-1>",self.get_low_collor)
+self.panel.bind("<Double-Button-1>", self.get_high_collor)
+```
 
-#### 2.2 verzenden
+De functie zijn zo ingesteld dat deze werken op het coördinaten systeem van de image waardoor de gewenste pixel makkelijk verkregen kan worden.
+
+de kleur van de pixel wordt in dit geval ook opgeladen in een tulp omdat het dan mogelijk is om het direct in het filter toe te passen. De RGB waarden van de pixel wordt verkregen doormiddel van de onderstaande code:
+
+```python
+cv2_image[event.y,event.x,0]         # get red color value
+cv2_image[event.y,event.x,1]         # get green color value
+cv2_image[event.y,event.x,2]         # get blue color value
+```
+
+Deze gekregen data word vervolgen opgeslagen in ```self.low_color``` of ```self.high_color```. De variabele worden later in het programma weer aangeroepen voor het filteren van de image.
+
+## 2. Filtering
+
+Nadat de kleur verkregen is en opgeslagen in de waardes ```self.low_color``` of self.high_color``` wordt deze tijdens de analyse en het update van het scherm gebruikt voor het maken van het mask en uit uitfilteren van de gewenste kleuren.
+
+#### 2.1 Mask
+
+De mask wordt gemaakt doormiddel van de ```cv2.inRange()``` functie. Hierbij wordt een binair plaatje gevormd waarbij de pixels die binnen het kleurenbereik vallen wit kleuren. Vervolgens wordt doormiddel van de ```cv2.bitwise_and(cv2_image, cv2_image, mask=mask)``` functie een plaatje geproduceerd die alleen de pixels weergeeft die binnen het keuren bereik valt. De pixels die niet binnen het bereik vallen worden als zwart weergegeven.
+
+#### 2.2 Blur filter van mask
