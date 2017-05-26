@@ -5,9 +5,22 @@
 
 Om de kwaliteit van de resultaten te verbeteren wordt er gebruik gemaakt van een tracking algoritme. Het tracking algoritme zoekt naar het punt dat hoogstwaarschijnlijk een translatie van het laatste meetpunt is. Hierbij wordt er gekeken naar de snelheid van het object en de translatie en coordinaten van de verschillende punten.
 
-### 1.1 Start point
+#### 1.1 Start point
 
-Voor het startpunt wordt er gebruik gemaakt van een vooraf geselecteerd punt dat gevolgd moet worden. Het punt kan doormiddel van een rechter muisklik geselecteerd worden.
+Voor het startpunt wordt er gebruik gemaakt van een vooraf geselecteerd punt dat gevolgd moet worden. Het punt kan doormiddel van een dubbele rechter muisklik geselecteerd worden.
+
+De functie voor het instellen van het keypoint als startpunt wordt gedaan doormiddel van de onderstaande functie.
+
+```python
+self.panel.bind('<Double-Button-2>', self.select_point)
+```
+
+Deze functie verwijst naar het subprogramma  ```select_point()``` in de class ```getcolor```. 
+De functie ```select_point()``` zoekt het keypoint dat het dichtst bij de muis coördinaten ligt en slaat het kenpoint op een een globale waarde ```mouseblob```,doordat deze functie wordt opgeslagen kan er later de x en y coördinaten van het keypoint terug worden gehaald.
+
+####
+
+
 
 
 ```python
