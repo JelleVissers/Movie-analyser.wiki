@@ -1,2 +1,2 @@
-#### Filtering of tracking data
+# Filtering of tracking data
 ---
