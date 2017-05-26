@@ -75,7 +75,7 @@ De mask wordt gemaakt doormiddel van de ```cv2.inRange()``` functie. Hierbij wor
 
 #### 2.2 Blur filter van mask
 
-om er voor te zorgen dat er een gebied om de geselecteerde kleur wordt doorgelaten en kleine punten met de overeenkomende kleur eruit worden gefilterd wordt er gebruik gemaakt van een blur filter die over de mask heen word gelegd. De functie die hiervoor gebruikt wordt is ```cv2.blur()```. Het verschil tussen een afbeelding met en zonder toepassen van de blur is in onderstaande afbeeldingen te zien.
+Om er voor te zorgen dat er een gebied om de geselecteerde kleur wordt doorgelaten en kleine punten met de overeenkomende kleur eruit worden gefilterd wordt er gebruik gemaakt van een blur filter die over de mask heen word gelegd. De functie die hiervoor gebruikt wordt is ```cv2.blur()```. Het verschil tussen een afbeelding met en zonder toepassen van de blur is in onderstaande afbeeldingen te zien.
 
 ![Afbeelding zonder blur filter](https://github.com/JelleVissers/Movie-analyser/blob/master/image/Schermafbeelding%202017-05-26%20om%2023.40.58.png)  ![Afbeelding met blur filter](https://github.com/JelleVissers/Movie-analyser/blob/master/image/Schermafbeelding%202017-05-26%20om%2023.41.48.png)
 
@@ -99,5 +99,14 @@ open_img  = cv2.morphologyEx(Image, cv2.MORPH_OPEN, kernel_open)
 close_img = cv2.morphologyEx(Image, cv2.MORPH_ClOSE, kernel_close)
 ```
 
-## 3. Blob detectie
+#### 2.3 Blur filter van afbeelding
 
+Zowel het toepassen van een blur filter op de mask als in de afbeelding kan het zoeken naar keypoints vergemakkelijken. Hiernaast kan dit er voor zogen dat er een kenpoint in het hele film gedetecteerd wordt waardoor het resultaat van het tracken van het object en verbetert. De blur kan doormiddel van 2 sliders in zowel x als y richting afgesteld worden binnen een range van 1 tot 50.
+
+De waarde geeft het aantal pixels in die richting aan die er gebruikt worden voor het berekenen van de nieuwe kleurwaarden van de pixels. De gebruikte functie hiervoor is in onderstaande voorbeeld te zien:
+
+```python
+frame = cv2.blur(frame,blur_img)
+```
+
+Hierbij is ```blur_img``` een tulp met de breedte en hoogte van de gebruikte matrix voor het blur filter.
