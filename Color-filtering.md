@@ -74,3 +74,5 @@ Nadat de kleur verkregen is en opgeslagen in de waardes ```self.low_color``` of 
 De mask wordt gemaakt doormiddel van de ```cv2.inRange()``` functie. Hierbij wordt een binair plaatje gevormd waarbij de pixels die binnen het kleurenbereik vallen wit kleuren. Vervolgens wordt doormiddel van de ```cv2.bitwise_and(cv2_image, cv2_image, mask=mask)``` functie een plaatje geproduceerd die alleen de pixels weergeeft die binnen het keuren bereik valt. De pixels die niet binnen het bereik vallen worden als zwart weergegeven.
 
 #### 2.2 Blur filter van mask
+
+om er voor te zorgen dat er een gebied een gebied aan kleuren wordt doorgelaten
