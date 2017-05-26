@@ -75,4 +75,29 @@ De mask wordt gemaakt doormiddel van de ```cv2.inRange()``` functie. Hierbij wor
 
 #### 2.2 Blur filter van mask
 
-om er voor te zorgen dat er een gebied een gebied aan kleuren wordt doorgelaten
+om er voor te zorgen dat er een gebied om de geselecteerde kleur wordt doorgelaten en kleine punten met de overeenkomende kleur eruit worden gefilterd wordt er gebruik gemaakt van een blur filter die over de mask heen word gelegd. De functie die hiervoor gebruikt wordt is ```cv2.blur()```. Het verschil tussen een afbeelding met en zonder toepassen van de blur is in onderstaande afbeeldingen te zien.
+
+![Afbeelding zonder blur filter](https://github.com/JelleVissers/Movie-analyser/blob/master/image/Schermafbeelding%202017-05-26%20om%2023.40.58.png)  ![Afbeelding met blur filter](https://github.com/JelleVissers/Movie-analyser/blob/master/image/Schermafbeelding%202017-05-26%20om%2023.41.48.png)
+
+Een andere functie die hiervoor gebruikt kan worden is opening en closing een voorbeeld van deze functies is in onderstaande code block te zien.
+
+```python
+
+# kernel for opening
+kernel_open  = np.ones((6,1), np.uint8)
+
+# kernel for closing
+kernel_close = np.ones((1,6), np.uint8)
+
+# Open image
+Image = cv2.imread("file path")
+
+#make new image with opening 
+open_img  = cv2.morphologyEx(Image, cv2.MORPH_OPEN, kernel_open)
+
+# make new image with closing
+close_img = cv2.morphologyEx(Image, cv2.MORPH_ClOSE, kernel_close)
+```
+
+## 3. Blob detectie
+
