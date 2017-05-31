@@ -16,12 +16,41 @@ self.panel.bind('<Double-Button-2>', self.select_point)
 ```
 
 Deze functie verwijst naar het subprogramma  ```select_point()``` in de class ```getcolor```. 
-De functie ```select_point()``` zoekt het keypoint dat het dichtst bij de muis coördinaten ligt en slaat het kenpoint op een een globale waarde ```mouseblob```,doordat deze functie wordt opgeslagen kan er later de x en y coördinaten van het keypoint terug worden gehaald.
+De functie ```select_point()``` zoekt het keypoint dat het dichtst bij de muis coördinaten ligt en slaat het keypoint op een een globale waarde ```mouseblob```,doordat deze functie wordt opgeslagen kan er later de x en y coördinaten van het keypoint terug worden gehaald.
 
-####
+#### 1.2 Tracking
 
+Nadat het startpunt van het keypoint bekent is kan het worden getrackt in de video. Het tracken gebeur doormiddel van een zelf gemaakt algoritme. Het algoritme maakt gebruik van de snelheid en en positie van het object voor het bepalen van het volgende punt.
 
+Omdat er in de video's zijn opgenomen met een zeer hoge frame rate (500fps) is de verplaatsing van de verschillende blobs relatief laag. Hierdoor is het mogelijk om het keypoint te tracken doormiddel van de verplaatsing ten opzichten van het laatste gemeten punt. 
 
+Het volgende punt wordt gezocht door het volgende punt te bepalen met de kleinste afstand te opzichten van het oude punt. de afstand tussen de punten wordt bepaalt doormiddel van de stelling van Pythagoras. Dit gebeurt in het command ```color.find_mouse_blob(keypoints,x,y)```.
+
+De code van dit command is als volgt:
+```python 
+def find_mouse_blob(keypoints,mouseX,mouseY):
+
+    smallest_distance = 99999999
+    smallest_point    = None
+
+    for points in keypoints:
+        delta_x = abs(points.pt[0]-mouseX)
+        delta_y = abs(points.pt[1]-mouseY)
+
+        delta = math.sqrt(math.pow(delta_x,2)+math.pow(delta_y,2))
+
+        if delta < smallest_distance:
+            smallest_point = points
+            smallest_distance = delta
+
+    return  smallest_point
+```
+
+Wanneer het punt bekend is wordt er gecontroleerd of deze niet de verwachte snelheid overschrijft,Dit gebeurt ter controle van de berekeningen. Wanneer dit wel gebeurd word het data punt niet meegenomen in de berekeningen.
+
+## 2. Code
+
+De volledige code van het tracken is in onderstaande tekstblok te vinden.
 
 ```python
 if len(data) == 0:
