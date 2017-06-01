@@ -1,3 +1,28 @@
 Dit programma maakt het mogelijk om de snelheid van een object te bepalen doormiddel van vision. Het is onderander mogelijk om kleurfiltering,blurfiltering, blobdetectie en tracking toe te passen voor het bepalen van de snelheid. De snelheiden worden in een grafiek in zowel x als y richting weergegeven.
 
 ### Inhoudsopgaven
+* [Berekenen snelheid en versnelling](#Berekenen-snelheid-en-versnelling)
+  * [1. Snelheid](#Snelheid)
+    * [1.1 Code](#Code)
+  * [2. Versnelling](#Versnelling)
+    * [2.1 Code](#Code)
+* [Filter data](#Filter-data)
+  * [1. Data formaat](#Data-formaat)
+  * [2. Filtering](#Filtering)
+    * [2.1 Filter datapunten](#Filter-datapunten)
+    * [2.2 Moving average](#Moving-average)
+* [Image filtering](#Image-filtering)
+  * [1. Set colors](#Set-colors)
+     * [1.1 Sliders](#Sliders)
+     * [1.2 Mouse event](#Mouse-event)
+  * [2. Filtering](#Filtering)
+     * [2.1 Mask](#Mask)
+     * [2.2 Blur filter van mask](#Blur-filter-van-mask)
+     * [2.3 Blur filter van afbeelding](#Blur-filter-van-afbeelding)
+* [Plot data](#Plot-data)
+* [Tracking](#Tracking)
+  * [1. Tracking](#Tracking)
+    * [1.1 Start point](#Start-point)
+    * [1.2 Tracking](#Tracking)
+  * [2. Code](#Code)
+
