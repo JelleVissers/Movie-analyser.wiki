@@ -41,7 +41,7 @@ def cal_speed(list):
     return combine_xyt(speed_x,speed_y,t)
 ```
 
-## 2. Versnelling
+## 2. Versnelling (Beta)
 
 De versnelling word op de zelfde manier berekend als de snelheid. Nadat de snelheid van de verschillende punten is berekend wordt de snelheid lists gebruikt als ingang voor de berekeningen van de versnelling.
 
