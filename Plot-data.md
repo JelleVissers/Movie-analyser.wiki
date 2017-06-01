@@ -1,6 +1,6 @@
 # Plot tracking data
 ---
-## 1. plotting
+## 1. Plot
 
 Voor het plotten van de data wordt er gebruik gemaakt van de library ```matplotlib```. Er wordt hiebij gebruik gemaakt van een standaard 2D grafiek. de grafiek voor X positie wordt als volgt gemaakt.
 
