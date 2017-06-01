@@ -1,7 +1,7 @@
 # Image mask color filtering
 ___
 
-## 1. set colors
+## 1. Set colors
 
 De kleurwaardes voor de mask kan zowel gezet worden doormiddel van een muisklik als door het instellen met behulp van enkel sliders.
 De keuren worden worden gefilterd op RGB waarde.
