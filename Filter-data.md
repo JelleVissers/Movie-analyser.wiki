@@ -37,7 +37,7 @@ def remove_range(list,boven,onder):
     return newlist
 ```
 
-#### 2.2 Bereken gemiddelde
+#### 2.2 Moving average
 
 Voor het bepalen van de uiteindelijke snelheid worden een moving average filter gebruikt. De berekeningen worden gedaan met behulp van de library ```Numpy``` doormiddel van de ```convolve()``` functie. De functie gaat uit van onderstaande berekening 
 
